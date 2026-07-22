@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Blog Management System - Add Blog</title>
+</head>
+<body>
+
+  <!-- Header / Navigation -->
+  <header>
+    <h1>Blog Management System</h1>
+    <nav>
+      <a href="/">Home</a> | 
+      <a href="/addblog">Add Blog</a>
+    </nav>
+  </header>
+
+  <hr>
+
+  <!-- Form Area -->
+  <main>
+    <h2>Create New Blog Post</h2>
+    <form id="blog-form">
+      <div>
+        <label for="title">Title:</label><br>
+        <input type="text" id="title" name="title" placeholder="Enter post title" required>
+      </div>
+      <br>
+      <div>
+        <label for="author">Author:</label><br>
+        <input type="text" id="author" name="author" placeholder="Enter author name" required>
+      </div>
+      <br>
+      <div>
+        <label for="content">Content:</label><br>
+        <textarea id="content" name="content" rows="6" cols="40" placeholder="Write your blog post here..." required></textarea>
+      </div>
+      <br>
+      <button type="submit">Publish Post</button>
+    </form>
+  </main>
+
+  <hr>
+
+  <!-- Footer -->
+  <footer>
+    <p>&copy; 2026 Blog Management System </p>
+  </footer>
+
+</body>
+</html>
