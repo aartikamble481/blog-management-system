@@ -4,49 +4,69 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Blog Management System - Add Blog</title>
+  <link rel="stylesheet" href="/style.css">
 </head>
 <body>
 
   <!-- Header / Navigation -->
   <header>
-    <h1>Blog Management System</h1>
+    <div class="brand">
+      <h2>MyBlog<span>App</span></h2>
+    </div>
     <nav>
-      <a href="/">Home</a> | 
-      <a href="/addblog">Add Blog</a>
+      <a href="/" class="nav-link">Home</a>
+      <a href="/addblog" class="nav-link btn-nav active">+ Create Post</a>
     </nav>
   </header>
 
-  <hr>
+  <!-- Main Form Section -->
+  <main class="container">
+    <div class="form-wrapper">
+      <h3>Create New Blog Article</h3>
+      <p class="form-subtitle">Fill in the fields below to publish a new article to your blog.</p>
 
-  <!-- Form Area -->
-  <main>
-    <h2>Create New Blog Post</h2>
-    <form id="blog-form">
-      <div>
-        <label for="title">Title:</label><br>
-        <input type="text" id="title" name="title" placeholder="Enter post title" required>
-      </div>
-      <br>
-      <div>
-        <label for="author">Author:</label><br>
-        <input type="text" id="author" name="author" placeholder="Enter author name" required>
-      </div>
-      <br>
-      <div>
-        <label for="content">Content:</label><br>
-        <textarea id="content" name="content" rows="6" cols="40" placeholder="Write your blog post here..." required></textarea>
-      </div>
-      <br>
-      <button type="submit">Publish Post</button>
-    </form>
+      <form id="blog-form">
+        <div class="form-group">
+          <label for="title">Blog Title</label>
+          <input type="text" id="title" name="title" placeholder="Enter article title..." required>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="author">Author Name</label>
+            <input type="text" id="author" name="author" placeholder="Your name..." required>
+          </div>
+
+          <div class="form-group">
+            <label for="category">Category</label>
+            <select id="category" name="category" required>
+              <option value="Web Dev">Web Dev</option>
+              <option value="CSS Design">CSS Design</option>
+              <option value="Technology">Technology</option>
+              <option value="General">General</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="content">Article Body</label>
+          <textarea id="content" name="content" rows="7" placeholder="Write your full article content here..." required></textarea>
+        </div>
+
+        <div class="form-actions">
+          <a href="/" class="btn-cancel">Cancel</a>
+          <button type="submit" class="btn-submit">Publish Article</button>
+        </div>
+      </form>
+    </div>
   </main>
-
-  <hr>
 
   <!-- Footer -->
   <footer>
-    <p>&copy; 2026 Blog Management System </p>
+    <p>&copy; 2026 Blog Management System | Developed during Codomax Internship</p>
   </footer>
 
+  <!-- Connect Dynamic JS -->
+  <script src="/main.js"></script>
 </body>
 </html>

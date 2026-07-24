@@ -4,38 +4,43 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Blog Management System - Home</title>
+  <link rel="stylesheet" href="/style.css">
 </head>
 <body>
 
   <!-- Header / Navigation -->
   <header>
-    <h1>Blog Management System</h1>
+    <div class="brand">
+      <h2>MyBlog<span>App</span></h2>
+    </div>
     <nav>
-      <a href="/">Home</a> | 
-      <a href="/addblog">Add Blog</a>
+      <a href="/" class="nav-link active">Home</a>
+      <a href="/addblog" class="nav-link btn-nav">+ Create Post</a>
     </nav>
   </header>
 
-  <hr>
+  <!-- Hero / Banner Section -->
+  <section class="hero">
+    <h1>Welcome to My Blog Space</h1>
+    <p>Discover articles on Web Development, Design, and Technology.</p>
+  </section>
 
   <!-- Main Content Area -->
-  <main>
-    <h2>All Blog Posts</h2>
-    <div id="posts-container">
-      <article>
-        <h3>Sample Blog Post Title</h3>
-        <p><em>Published on: July 22, 2026 | Author: Aarti Kamble</em></p>
-        <p>This is a placeholder for blog post content. Tomorrow, we will connect this to display real posts!</p>
-      </article>
+  <main class="container">
+    <div class="section-title">
+      <h3>Recent Blog Posts</h3>
+    </div>
+    <div id="posts-container" class="blog-grid">
+      <!-- Dynamic posts from blogs.json will load here -->
     </div>
   </main>
 
-  <hr>
-
   <!-- Footer -->
   <footer>
-    <p>&copy; 2026 Blog Management System</p>
+    <p>&copy; 2026 Blog Management System | Developed during Codomax Internship</p>
   </footer>
 
+  <!-- Connect Dynamic JS -->
+  <script src="/main.js"></script>
 </body>
 </html>
