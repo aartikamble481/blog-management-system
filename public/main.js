@@ -2,79 +2,102 @@ document.addEventListener('DOMContentLoaded', () => {
   const postsContainer = document.getElementById('posts-container');
   const blogForm = document.getElementById('blog-form');
 
-  // Load blogs on the home page
+  // Load blog posts if on the home page
   if (postsContainer) {
     fetchBlogs();
   }
 
-  // Handle new blog submission
+  // Handle post creation if on the add blog page
   if (blogForm) {
     blogForm.addEventListener('submit', handleFormSubmit);
   }
 });
 
-// Fetch all blogs from backend API
+// ==========================================
+// 1. FETCH & DISPLAY BLOGS (ADD CODE HERE)
+// ==========================================
 async function fetchBlogs() {
   const postsContainer = document.getElementById('posts-container');
-  
   try {
     const response = await fetch('/api/blogs');
     const blogs = await response.json();
 
     if (blogs.length === 0) {
-      postsContainer.innerHTML = '<p class="no-posts">No blog posts found. Be the first to create one!</p>';
+      postsContainer.innerHTML = '<p class="no-posts">No blog posts found. Create one!</p>';
       return;
     }
 
     postsContainer.innerHTML = blogs.map(blog => `
       <article class="blog-card">
-        <div class="card-image">
-          <span class="category-tag">${blog.category || 'General'}</span>
+        <div class="card-header">
+          <span class="category-badge">${blog.category || 'General'}</span>
+          <span class="post-date">${blog.date || ''}</span>
         </div>
-        <div class="card-content">
-          <span class="post-date">${blog.date}</span>
-          <h4>${blog.title}</h4>
-          <p>${blog.content}</p>
-          <div class="card-footer">
-            <span class="author">By ${blog.author}</span>
-          </div>
+        <h3 class="card-title">${blog.title}</h3>
+        <p class="card-excerpt">${blog.content}</p>
+        <div class="card-footer">
+          <span class="author-name">By ${blog.author}</span>
+          <button class="btn-delete" onclick="deleteBlog(${blog.id})">Delete</button>
         </div>
       </article>
     `).join('');
-
   } catch (error) {
     console.error('Error fetching blogs:', error);
-    postsContainer.innerHTML = '<p class="error-msg">Failed to load blogs. Please try again later.</p>';
+    postsContainer.innerHTML = '<p class="error">Failed to load posts. Please try again later.</p>';
   }
 }
 
-// Submit new blog via API
-async function handleFormSubmit(e) {
-  e.preventDefault();
+// ==========================================
+// 2. SUBMIT NEW BLOG POST
+// ==========================================
+async function handleFormSubmit(event) {
+  event.preventDefault();
 
-  const title = document.getElementById('title').value;
-  const author = document.getElementById('author').value;
-  const category = document.getElementById('category').value;
-  const content = document.getElementById('content').value;
+  const newBlog = {
+    title: document.getElementById('title').value,
+    author: document.getElementById('author').value,
+    category: document.getElementById('category').value,
+    content: document.getElementById('content').value
+  };
 
   try {
     const response = await fetch('/api/blogs', {
       method: 'POST',
-      headers: {
-        'Content-Type': 'application/json'
-      },
-      body: JSON.stringify({ title, author, category, content })
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(newBlog)
     });
 
     if (response.ok) {
-      alert('Blog Published Successfully! 🎉');
+      alert('Blog published successfully!');
       window.location.href = '/';
     } else {
-      const errData = await response.json();
-      alert(`Error: ${errData.error || 'Failed to publish post.'}`);
+      const data = await response.json();
+      alert(data.error || 'Failed to publish post.');
     }
   } catch (error) {
-    console.error('Error submitting blog:', error);
-    alert('Something went wrong. Please check your connection.');
+    console.error('Error creating blog:', error);
+    alert('Something went wrong!');
+  }
+}
+
+// ==========================================
+// 3. DELETE BLOG POST
+// ==========================================
+async function deleteBlog(id) {
+  if (!confirm('Are you sure you want to delete this blog post?')) return;
+
+  try {
+    const response = await fetch(`/api/blogs/${id}`, {
+      method: 'DELETE'
+    });
+
+    if (response.ok) {
+      fetchBlogs(); // Reload the list automatically after deletion
+    } else {
+      alert('Failed to delete post.');
+    }
+  } catch (error) {
+    console.error('Error deleting blog:', error);
+    alert('Something went wrong!');
   }
 }
