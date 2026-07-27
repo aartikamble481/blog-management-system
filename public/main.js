@@ -2,20 +2,18 @@ document.addEventListener('DOMContentLoaded', () => {
   const postsContainer = document.getElementById('posts-container');
   const blogForm = document.getElementById('blog-form');
 
-  // Load blog posts if on the home page
+  // Load blog posts on home page
   if (postsContainer) {
     fetchBlogs();
   }
 
-  // Handle post creation if on the add blog page
+  // Handle post creation on add blog page
   if (blogForm) {
     blogForm.addEventListener('submit', handleFormSubmit);
   }
 });
 
-// ==========================================
-// 1. FETCH & DISPLAY BLOGS (ADD CODE HERE)
-// ==========================================
+// 1. Fetch and Display All Blogs
 async function fetchBlogs() {
   const postsContainer = document.getElementById('posts-container');
   try {
@@ -37,7 +35,10 @@ async function fetchBlogs() {
         <p class="card-excerpt">${blog.content}</p>
         <div class="card-footer">
           <span class="author-name">By ${blog.author}</span>
-          <button class="btn-delete" onclick="deleteBlog(${blog.id})">Delete</button>
+          <div class="card-actions">
+            <button class="btn-edit" onclick="editBlog(${blog.id})">Edit</button>
+            <button class="btn-delete" onclick="deleteBlog(${blog.id})">Delete</button>
+          </div>
         </div>
       </article>
     `).join('');
@@ -47,9 +48,7 @@ async function fetchBlogs() {
   }
 }
 
-// ==========================================
-// 2. SUBMIT NEW BLOG POST
-// ==========================================
+// 2. Submit New Blog Post
 async function handleFormSubmit(event) {
   event.preventDefault();
 
@@ -80,9 +79,56 @@ async function handleFormSubmit(event) {
   }
 }
 
-// ==========================================
-// 3. DELETE BLOG POST
-// ==========================================
+// 3. Edit Existing Blog Post
+async function editBlog(id) {
+  try {
+    const response = await fetch('/api/blogs');
+    const blogs = await response.json();
+    const blogToEdit = blogs.find(blog => Number(blog.id) === Number(id));
+
+    if (!blogToEdit) {
+      alert('Blog post not found!');
+      return;
+    }
+
+    const newTitle = prompt('Edit Title:', blogToEdit.title);
+    if (newTitle === null) return; // User cancelled
+
+    const newAuthor = prompt('Edit Author:', blogToEdit.author);
+    if (newAuthor === null) return;
+
+    const newCategory = prompt('Edit Category:', blogToEdit.category);
+    if (newCategory === null) return;
+
+    const newContent = prompt('Edit Content:', blogToEdit.content);
+    if (newContent === null) return;
+
+    const updatedBlog = {
+      title: newTitle,
+      author: newAuthor,
+      category: newCategory,
+      content: newContent
+    };
+
+    const updateResponse = await fetch(`/api/blogs/${id}`, {
+      method: 'PUT',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(updatedBlog)
+    });
+
+    if (updateResponse.ok) {
+      alert('Blog updated successfully!');
+      fetchBlogs(); // Refresh feed
+    } else {
+      alert('Failed to update blog.');
+    }
+  } catch (error) {
+    console.error('Error updating blog:', error);
+    alert('Something went wrong while editing!');
+  }
+}
+
+// 4. Delete Blog Post
 async function deleteBlog(id) {
   if (!confirm('Are you sure you want to delete this blog post?')) return;
 
@@ -92,7 +138,7 @@ async function deleteBlog(id) {
     });
 
     if (response.ok) {
-      fetchBlogs(); // Reload the list automatically after deletion
+      fetchBlogs();
     } else {
       alert('Failed to delete post.');
     }

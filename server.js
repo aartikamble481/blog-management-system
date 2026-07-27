@@ -54,6 +54,33 @@ app.delete('/api/blogs/:id', (req, res) => {
   res.json({ message: 'Blog post deleted successfully!' });
 });
 
+// PUT API: Update an existing blog post by ID
+app.put('/api/blogs/:id', (req, res) => {
+  const blogId = Number(req.params.id);
+  const { title, author, category, content } = req.body;
+
+  const index = blogsArray.findIndex(blog => Number(blog.id) === blogId);
+
+  if (index === -1) {
+    return res.status(404).json({ error: 'Blog post not found' });
+  }
+
+  if (!title || !author || !content) {
+    return res.status(400).json({ error: 'Please fill in all required fields.' });
+  }
+
+  // Update post fields
+  blogsArray[index] = {
+    ...blogsArray[index],
+    title,
+    author,
+    category: category || 'General',
+    content
+  };
+
+  res.json({ message: 'Blog updated successfully!', blog: blogsArray[index] });
+});
+
 // POST API: Add a new blog post to the array
 app.post('/api/blogs', (req, res) => {
   const { title, author, category, content } = req.body;

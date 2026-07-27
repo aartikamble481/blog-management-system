@@ -311,3 +311,22 @@ footer {
 .btn-delete:hover {
   background-color: #c0392b;
 }
+.card-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.btn-edit {
+  background-color: #3498db;
+  color: #ffffff;
+  border: none;
+  padding: 6px 12px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 0.85rem;
+  transition: background-color 0.2s ease;
+}
+
+.btn-edit:hover {
+  background-color: #2980b9;
+}
