@@ -330,3 +330,47 @@ footer {
 .btn-edit:hover {
   background-color: #2980b9;
 }
+/* Card Action Buttons */
+.card-actions {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+.btn-action {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 14px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.2s ease-in-out;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.08);
+}
+
+/* ✏️ Edit Button - Soft Blue */
+.btn-edit {
+  background-color: #4A90E2;
+  color: #ffffff;
+}
+
+.btn-edit:hover {
+  background-color: #357ABD;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 8px rgba(74, 144, 226, 0.3);
+}
+
+/* 🗑️ Delete Button - Soft Red */
+.btn-delete {
+  background-color: #E74C3C;
+  color: #ffffff;
+}
+
+.btn-delete:hover {
+  background-color: #C0392B;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 8px rgba(231, 76, 60, 0.3);
+}

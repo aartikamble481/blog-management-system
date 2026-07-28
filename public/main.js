@@ -25,6 +25,7 @@ async function fetchBlogs() {
       return;
     }
 
+    // UPDATED BUTTONS WITH EMOJIS AND NEW CLASSES HERE:
     postsContainer.innerHTML = blogs.map(blog => `
       <article class="blog-card">
         <div class="card-header">
@@ -36,8 +37,12 @@ async function fetchBlogs() {
         <div class="card-footer">
           <span class="author-name">By ${blog.author}</span>
           <div class="card-actions">
-            <button class="btn-edit" onclick="editBlog(${blog.id})">Edit</button>
-            <button class="btn-delete" onclick="deleteBlog(${blog.id})">Delete</button>
+            <button class="btn-action btn-edit" onclick="editBlog(${blog.id})">
+              ✏️ Edit
+            </button>
+            <button class="btn-action btn-delete" onclick="deleteBlog(${blog.id})">
+              🗑️ Delete
+            </button>
           </div>
         </div>
       </article>
