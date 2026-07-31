@@ -1,26 +1,34 @@
 [
   {
-    "id": 1784900308879,
-    "title": "how AI is changing web development in 2026",
-    "author": "Aarti Kamble",
-    "category": "Web Dev",
-    "content": "AI tools are no longer optional for developers. In 2026, they’re part of our daily workflow.AI for Code Generation\nTools like GitHub Copilot and Muse Spark can write boilerplate code in seconds. This saves hours of repetitive work.AI for UI/UX Design\nYou can now generate landing page designs and convert Figma to code with AI. Designers and devs are collaborating faster.AI for Testing & Debugging\nAI can find bugs, suggest fixes, and even write test cases. This improves quality and speeds up deployment.The Future\nWeb developers who learn to work with AI will have an edge. The job isn’t disappearing — it’s evolving.Conclusion\nDon’t fear AI. Learn to use it as your coding assistant. The best websites in 2026 will be built by humans + AI.",
-    "date": "2026-07-24"
-  },
-  {
-    "id": 1784899964283,
-    "title": "5 web development basics every begineer should know in 2026",
-    "author": "Aarti Kamble",
-    "category": "Web Dev",
-    "content": "Web development is growing fast and 2026 is a great time to start. Whether you want to build websites or web apps, here are 5 basics you need to understand:1. HTML & CSS\nHTML gives structure and CSS makes it look good. Without these, no website can exist. Start by building simple pages.2. JavaScript\nThis is what makes websites interactive. From sliders to forms, JS brings your site to life.3. Responsive Design\nOver 70% of users browse on mobile. Learn Flexbox and Grid so your site works on all screen sizes.4. Version Control with Git\nGit helps you track changes and work with teams. Platforms like GitHub are now a must for every developer.5. Learn a Framework\nOnce basics are clear, pick React, Vue, or Next.js. Frameworks help you build faster and get jobs.Conclusion\nStart small, build projects, and keep learning. Web dev is all about practice. What project will you build first?",
-    "date": "2026-07-24"
-  },
-  {
     "id": 1,
-    "title": "Getting Started with Express & Node.js",
+    "title": "How AI is changing web development in 2026",
     "author": "Aarti Kamble",
     "category": "Web Dev",
-    "content": "Learn how to build lightweight backend servers and setup static file routing effortlessly.",
+    "content": "AI tools are no longer optional for developers. From automated code completion to intelligent API design, AI is speeding up full-stack development workflows.",
     "date": "2026-07-24"
+  },
+  {
+    "id": 2,
+    "title": "Mastering CSS Grid and Modern Layouts",
+    "author": "Alex Rivera",
+    "category": "CSS Design",
+    "content": "Designing responsive layouts has never been easier. Combining CSS Flexbox for 1D alignments and CSS Grid for 2D structures gives you complete creative control.",
+    "date": "2026-07-30"
+  },
+  {
+    "id": 3,
+    "title": "Building RESTful APIs with Express.js",
+    "author": "Aarti Kamble",
+    "category": "Technology",
+    "content": "Express.js simplifies route handling and request management in Node.js. By connecting REST APIs to frontend Fetch calls, you create seamless application experiences.",
+    "date": "2026-07-31"
+  },
+  {
+    "id": 4,
+    "title": "Top Tech Trends to Watch in 2026",
+    "author": "John Doe",
+    "category": "Current Affairs",
+    "content": "Explore the top technology trends reshaping digital media, software engineering, and cloud platforms this year.",
+    "date": "2026-07-31"
   }
 ]

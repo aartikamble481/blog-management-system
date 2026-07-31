@@ -27,9 +27,24 @@
 
   <!-- Main Content Area -->
   <main class="container">
+
+    <!-- Search & Filter Bar with Emoji -->
+    <div class="search-container">
+      <div class="search-box">
+        <span class="search-icon">🔍</span>
+        <input 
+          type="text" 
+          id="search-input" 
+          placeholder="Search blogs by title, author, or category..." 
+          onkeyup="searchBlogs()"
+        />
+      </div>
+    </div>
+
     <div class="section-title">
       <h3>Recent Blog Posts</h3>
     </div>
+
     <div id="posts-container" class="blog-grid">
       <!-- Dynamic posts from blogs.json will load here -->
     </div>

@@ -11,15 +11,31 @@ app.use(express.urlencoded({ extended: true }));
 // Serve static files from the public folder
 app.use(express.static(path.join(__dirname, 'public')));
 
-// In-memory array to store blog posts temporarily while the server is running
+// In-memory array pre-loaded with sample blog posts
 let blogsArray = [
   {
     id: 1784900308879,
     title: "How AI is changing web development in 2026",
     author: "Aarti Kamble",
     category: "Web Dev",
-    content: "AI tools are no longer optional for developers...",
+    content: "AI tools are no longer optional for developers. They are speeding up full-stack development workflows and code generation.",
     date: "2026-07-24"
+  },
+  {
+    id: 1784900308880,
+    title: "Mastering CSS Grid and Modern Layouts",
+    author: "Alex Rivera",
+    category: "CSS Design",
+    content: "Combining CSS Flexbox and CSS Grid gives you complete creative control over responsive UI components.",
+    date: "2026-07-30"
+  },
+  {
+    id: 1784900308881,
+    title: "Building RESTful APIs with Express.js",
+    author: "Aarti Kamble",
+    category: "Technology",
+    content: "Express.js simplifies route handling and request management in Node.js for scalable backend development.",
+    date: "2026-07-31"
   }
 ];
 

@@ -374,3 +374,120 @@ footer {
   transform: translateY(-1px);
   box-shadow: 0 4px 8px rgba(231, 76, 60, 0.3);
 }
+/* 1. Global Smooth Scrolling */
+html {
+  scroll-behavior: smooth;
+}
+
+/* 2. Keyframe Animations for Card Entry */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* 3. Blog Card Transitions & Hover Uplift */
+.blog-card {
+  animation: fadeInUp 0.4s ease-out forwards;
+  transition: transform 0.3s cubic-bezier(0.25, 0.8, 0.25, 1), 
+              box-shadow 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+.blog-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.12);
+}
+
+/* 4. Interactive Navigation Link Underline Effect */
+.nav-link {
+  position: relative;
+  transition: color 0.25s ease-in-out;
+}
+
+.nav-link::after {
+  content: '';
+  position: absolute;
+  width: 0%;
+  height: 2px;
+  bottom: -4px;
+  left: 0;
+  background-color: #4A90E2;
+  transition: width 0.3s ease-in-out;
+}
+
+.nav-link:hover::after {
+  width: 100%;
+}
+
+/* 5. Button Hover & Active Micro-interactions */
+.btn-action, .btn-submit, .btn-nav {
+  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.btn-action:hover, .btn-submit:hover, .btn-nav:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.05);
+}
+
+.btn-action:active, .btn-submit:active, .btn-nav:active {
+  transform: translateY(0);
+}
+
+/* 6. Form Focus Rings */
+input, select, textarea {
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+input:focus, select:focus, textarea:focus {
+  border-color: #4A90E2;
+  box-shadow: 0 0 0 3px rgba(74, 144, 226, 0.2);
+  outline: none;
+}
+
+/* 7. Search Container & Input Styling */
+.search-container {
+  margin: 20px 0 30px 0;
+  display: flex;
+  justify-content: center;
+}
+
+.search-box {
+  position: relative;
+  width: 100%;
+  max-width: 600px;
+  display: flex;
+  align-items: center;
+}
+
+.search-icon {
+  position: absolute;
+  left: 16px;
+  font-size: 1.2rem;
+  pointer-events: none;
+  transition: transform 0.2s ease;
+}
+
+#search-input {
+  width: 100%;
+  padding: 12px 16px 12px 48px;
+  font-size: 1rem;
+  border: 2px solid #e0e0e0;
+  border-radius: 30px;
+  background-color: #ffffff;
+  transition: all 0.3s ease;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+}
+
+#search-input:hover {
+  border-color: #4A90E2;
+  box-shadow: 0 4px 12px rgba(74, 144, 226, 0.15);
+}
+
+.search-box:hover .search-icon {
+  transform: scale(1.15);
+}

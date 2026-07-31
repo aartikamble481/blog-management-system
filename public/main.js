@@ -152,3 +152,23 @@ async function deleteBlog(id) {
     alert('Something went wrong!');
   }
 }
+
+// 5. Function to dynamically filter blog cards as you type
+function searchBlogs() {
+  const query = document.getElementById('search-input').value.toLowerCase();
+  const blogCards = document.querySelectorAll('.blog-card');
+
+  blogCards.forEach(card => {
+    const title = card.querySelector('h3, .card-title, h2')?.textContent.toLowerCase() || '';
+    const author = card.querySelector('.author-name, .author, .card-author')?.textContent.toLowerCase() || '';
+    const category = card.querySelector('.category-badge, .category, .card-category')?.textContent.toLowerCase() || '';
+    const content = card.querySelector('.card-excerpt, p')?.textContent.toLowerCase() || '';
+
+    // Check if search query matches title, author, category, or body
+    if (title.includes(query) || author.includes(query) || category.includes(query) || content.includes(query)) {
+      card.style.display = 'block';
+    } else {
+      card.style.display = 'none';
+    }
+  });
+}
