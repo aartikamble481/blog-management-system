@@ -73,7 +73,8 @@ async function handleFormSubmit(event) {
 
     if (response.ok) {
       alert('Blog published successfully!');
-      window.location.href = '/';
+      // UPDATED FOR GITHUB PAGES / STATIC HOSTING:
+      window.location.href = 'index.html';
     } else {
       const data = await response.json();
       alert(data.error || 'Failed to publish post.');

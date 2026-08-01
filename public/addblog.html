@@ -4,7 +4,8 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Blog Management System - Add Blog</title>
-  <link rel="stylesheet" href="/style.css">
+  <!-- CHANGED: href="/style.css" -> href="style.css" -->
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
@@ -14,8 +15,10 @@
       <h2>MyBlog<span>App</span></h2>
     </div>
     <nav>
-      <a href="/" class="nav-link">Home</a>
-      <a href="/addblog" class="nav-link btn-nav active">+ Create Post</a>
+      <!-- CHANGED: href="/" -> href="index.html" -->
+      <a href="index.html" class="nav-link">Home</a>
+      <!-- CHANGED: href="/addblog" -> href="addblog.html" -->
+      <a href="addblog.html" class="nav-link btn-nav active">+ Create Post</a>
     </nav>
   </header>
 
@@ -56,7 +59,8 @@
         </div>
 
         <div class="form-actions">
-          <a href="/" class="btn-cancel">Cancel</a>
+          <!-- CHANGED: href="/" -> href="index.html" -->
+          <a href="index.html" class="btn-cancel">Cancel</a>
           <button type="submit" class="btn-submit">Publish Article</button>
         </div>
       </form>
@@ -68,7 +72,7 @@
     <p>&copy; 2026 Blog Management System | Developed during Codomax Internship</p>
   </footer>
 
-  <!-- Connect Dynamic JS -->
-  <script src="/main.js"></script>
+  <!-- CHANGED: src="/main.js" -> src="main.js" -->
+  <script src="main.js"></script>
 </body>
 </html>
