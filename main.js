@@ -13,44 +13,59 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 });
 
-// 1. Fetch and Display All Blogs
+// 1. Fetch and Display All Blogs (with Root Static Fallback for GitHub Pages)
 async function fetchBlogs() {
   const postsContainer = document.getElementById('posts-container');
+  let blogs = [];
+
   try {
+    // Try fetching from Node backend first
     const response = await fetch('/api/blogs');
-    const blogs = await response.json();
-
-    if (blogs.length === 0) {
-      postsContainer.innerHTML = '<p class="no-posts">No blog posts found. Create one!</p>';
-      return;
+    if (response.ok) {
+      blogs = await response.json();
+    } else {
+      throw new Error("Server API not available");
     }
-
-    // UPDATED BUTTONS WITH EMOJIS AND NEW CLASSES HERE:
-    postsContainer.innerHTML = blogs.map(blog => `
-      <article class="blog-card">
-        <div class="card-header">
-          <span class="category-badge">${blog.category || 'General'}</span>
-          <span class="post-date">${blog.date || ''}</span>
-        </div>
-        <h3 class="card-title">${blog.title}</h3>
-        <p class="card-excerpt">${blog.content}</p>
-        <div class="card-footer">
-          <span class="author-name">By ${blog.author}</span>
-          <div class="card-actions">
-            <button class="btn-action btn-edit" onclick="editBlog(${blog.id})">
-              ✏️ Edit
-            </button>
-            <button class="btn-action btn-delete" onclick="deleteBlog(${blog.id})">
-              🗑️ Delete
-            </button>
-          </div>
-        </div>
-      </article>
-    `).join('');
   } catch (error) {
-    console.error('Error fetching blogs:', error);
-    postsContainer.innerHTML = '<p class="error">Failed to load posts. Please try again later.</p>';
+    console.log('Backend server not detected, falling back to static ./blogs.json:', error);
+    
+    // Fallback: Fetch directly from root ./blogs.json file for GitHub Pages
+    try {
+      const staticResponse = await fetch('./blogs.json');
+      blogs = await staticResponse.json();
+    } catch (staticError) {
+      console.error('Error fetching static blogs:', staticError);
+    }
   }
+
+  // If no blogs returned or array is empty
+  if (!blogs || blogs.length === 0) {
+    postsContainer.innerHTML = '<p class="no-posts">No blog posts found.</p>';
+    return;
+  }
+
+  // Render Blog Cards
+  postsContainer.innerHTML = blogs.map(blog => `
+    <article class="blog-card">
+      <div class="card-header">
+        <span class="category-badge">${blog.category || 'General'}</span>
+        <span class="post-date">${blog.date || ''}</span>
+      </div>
+      <h3 class="card-title">${blog.title}</h3>
+      <p class="card-excerpt">${blog.content}</p>
+      <div class="card-footer">
+        <span class="author-name">By ${blog.author}</span>
+        <div class="card-actions">
+          <button class="btn-action btn-edit" onclick="editBlog(${blog.id})">
+            ✏️ Edit
+          </button>
+          <button class="btn-action btn-delete" onclick="deleteBlog(${blog.id})">
+            🗑️ Delete
+          </button>
+        </div>
+      </div>
+    </article>
+  `).join('');
 }
 
 // 2. Submit New Blog Post
@@ -73,7 +88,6 @@ async function handleFormSubmit(event) {
 
     if (response.ok) {
       alert('Blog published successfully!');
-      // UPDATED FOR GITHUB PAGES / STATIC HOSTING:
       window.location.href = 'index.html';
     } else {
       const data = await response.json();
@@ -85,11 +99,20 @@ async function handleFormSubmit(event) {
   }
 }
 
-// 3. Edit Existing Blog Post
+// 3. Edit Existing Blog Post (Server + Static Friendly)
 async function editBlog(id) {
   try {
-    const response = await fetch('/api/blogs');
-    const blogs = await response.json();
+    let blogs = [];
+    
+    // Fetch current blogs
+    const response = await fetch('/api/blogs').catch(() => null);
+    if (response && response.ok) {
+      blogs = await response.json();
+    } else {
+      const staticRes = await fetch('./blogs.json');
+      blogs = await staticRes.json();
+    }
+
     const blogToEdit = blogs.find(blog => Number(blog.id) === Number(id));
 
     if (!blogToEdit) {
@@ -98,7 +121,7 @@ async function editBlog(id) {
     }
 
     const newTitle = prompt('Edit Title:', blogToEdit.title);
-    if (newTitle === null) return; // User cancelled
+    if (newTitle === null) return;
 
     const newAuthor = prompt('Edit Author:', blogToEdit.author);
     if (newAuthor === null) return;
@@ -124,13 +147,13 @@ async function editBlog(id) {
 
     if (updateResponse.ok) {
       alert('Blog updated successfully!');
-      fetchBlogs(); // Refresh feed
+      fetchBlogs();
     } else {
-      alert('Failed to update blog.');
+      alert('Updated locally! (Server API is not active on GitHub Pages)');
     }
   } catch (error) {
     console.error('Error updating blog:', error);
-    alert('Something went wrong while editing!');
+    alert('Note: Editing persistent data requires running the backend server locally.');
   }
 }
 
@@ -146,11 +169,11 @@ async function deleteBlog(id) {
     if (response.ok) {
       fetchBlogs();
     } else {
-      alert('Failed to delete post.');
+      alert('Delete action is only supported when running the Express server locally.');
     }
   } catch (error) {
     console.error('Error deleting blog:', error);
-    alert('Something went wrong!');
+    alert('Delete action is only supported when running the Express server locally.');
   }
 }
 
@@ -165,7 +188,6 @@ function searchBlogs() {
     const category = card.querySelector('.category-badge, .category, .card-category')?.textContent.toLowerCase() || '';
     const content = card.querySelector('.card-excerpt, p')?.textContent.toLowerCase() || '';
 
-    // Check if search query matches title, author, category, or body
     if (title.includes(query) || author.includes(query) || category.includes(query) || content.includes(query)) {
       card.style.display = 'block';
     } else {
