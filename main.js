@@ -19,7 +19,6 @@ async function fetchBlogs() {
   let blogs = [];
 
   try {
-    // Try fetching from Node backend first
     const response = await fetch('/api/blogs');
     if (response.ok) {
       blogs = await response.json();
@@ -27,34 +26,39 @@ async function fetchBlogs() {
       throw new Error("Server API not available");
     }
   } catch (error) {
-    console.log('Backend server not detected, falling back to static ./blogs.json:', error);
-    
-    // Fallback: Fetch directly from root ./blogs.json file for GitHub Pages
+    // Fallback directly to root ./blogs.json for GitHub Pages static hosting
     try {
       const staticResponse = await fetch('./blogs.json');
       blogs = await staticResponse.json();
     } catch (staticError) {
-      console.error('Error fetching static blogs:', staticError);
+      postsContainer.innerHTML = '<p class="error">Failed to load blog posts.</p>';
+      return;
     }
   }
 
   // If no blogs returned or array is empty
   if (!blogs || blogs.length === 0) {
-    postsContainer.innerHTML = '<p class="no-posts">No blog posts found.</p>';
+    postsContainer.innerHTML = '<p class="no-posts">No blog posts found. Create one!</p>';
     return;
   }
 
   // Render Blog Cards
+  renderBlogCards(blogs);
+}
+
+// Helper function to render blog cards dynamically
+function renderBlogCards(blogs) {
+  const postsContainer = document.getElementById('posts-container');
   postsContainer.innerHTML = blogs.map(blog => `
     <article class="blog-card">
       <div class="card-header">
-        <span class="category-badge">${blog.category || 'General'}</span>
-        <span class="post-date">${blog.date || ''}</span>
+        <span class="category-badge">${escapeHTML(blog.category || 'General')}</span>
+        <span class="post-date">${escapeHTML(blog.date || '')}</span>
       </div>
-      <h3 class="card-title">${blog.title}</h3>
-      <p class="card-excerpt">${blog.content}</p>
+      <h3 class="card-title">${escapeHTML(blog.title)}</h3>
+      <p class="card-excerpt">${escapeHTML(blog.content)}</p>
       <div class="card-footer">
-        <span class="author-name">By ${blog.author}</span>
+        <span class="author-name">By ${escapeHTML(blog.author)}</span>
         <div class="card-actions">
           <button class="btn-action btn-edit" onclick="editBlog(${blog.id})">
             ✏️ Edit
@@ -68,16 +72,32 @@ async function fetchBlogs() {
   `).join('');
 }
 
+// Sanitize user inputs against basic XSS
+function escapeHTML(str) {
+  if (!str) return '';
+  return str.toString()
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#039;');
+}
+
 // 2. Submit New Blog Post
 async function handleFormSubmit(event) {
   event.preventDefault();
 
-  const newBlog = {
-    title: document.getElementById('title').value,
-    author: document.getElementById('author').value,
-    category: document.getElementById('category').value,
-    content: document.getElementById('content').value
-  };
+  const title = document.getElementById('title').value.trim();
+  const author = document.getElementById('author').value.trim();
+  const category = document.getElementById('category').value;
+  const content = document.getElementById('content').value.trim();
+
+  if (!title || !author || !content) {
+    alert('Please fill out all required fields.');
+    return;
+  }
+
+  const newBlog = { title, author, category, content };
 
   try {
     const response = await fetch('/api/blogs', {
@@ -94,17 +114,14 @@ async function handleFormSubmit(event) {
       alert(data.error || 'Failed to publish post.');
     }
   } catch (error) {
-    console.error('Error creating blog:', error);
-    alert('Something went wrong!');
+    alert('Note: Publishing persistent posts requires the Node.js backend server.');
   }
 }
 
-// 3. Edit Existing Blog Post (Server + Static Friendly)
+// 3. Edit Existing Blog Post
 async function editBlog(id) {
   try {
     let blogs = [];
-    
-    // Fetch current blogs
     const response = await fetch('/api/blogs').catch(() => null);
     if (response && response.ok) {
       blogs = await response.json();
@@ -114,7 +131,6 @@ async function editBlog(id) {
     }
 
     const blogToEdit = blogs.find(blog => Number(blog.id) === Number(id));
-
     if (!blogToEdit) {
       alert('Blog post not found!');
       return;
@@ -133,10 +149,10 @@ async function editBlog(id) {
     if (newContent === null) return;
 
     const updatedBlog = {
-      title: newTitle,
-      author: newAuthor,
-      category: newCategory,
-      content: newContent
+      title: newTitle.trim(),
+      author: newAuthor.trim(),
+      category: newCategory.trim(),
+      content: newContent.trim()
     };
 
     const updateResponse = await fetch(`/api/blogs/${id}`, {
@@ -149,11 +165,10 @@ async function editBlog(id) {
       alert('Blog updated successfully!');
       fetchBlogs();
     } else {
-      alert('Updated locally! (Server API is not active on GitHub Pages)');
+      alert('Updated locally! (Server API is inactive on static hosting)');
     }
   } catch (error) {
-    console.error('Error updating blog:', error);
-    alert('Note: Editing persistent data requires running the backend server locally.');
+    alert('Note: Persistent edits require running the Express server locally.');
   }
 }
 
@@ -169,24 +184,23 @@ async function deleteBlog(id) {
     if (response.ok) {
       fetchBlogs();
     } else {
-      alert('Delete action is only supported when running the Express server locally.');
+      alert('Delete action requires running the Express server locally.');
     }
   } catch (error) {
-    console.error('Error deleting blog:', error);
-    alert('Delete action is only supported when running the Express server locally.');
+    alert('Delete action requires running the Express server locally.');
   }
 }
 
-// 5. Function to dynamically filter blog cards as you type
+// 5. Dynamic Search Filter
 function searchBlogs() {
-  const query = document.getElementById('search-input').value.toLowerCase();
+  const query = document.getElementById('search-input').value.toLowerCase().trim();
   const blogCards = document.querySelectorAll('.blog-card');
 
   blogCards.forEach(card => {
-    const title = card.querySelector('h3, .card-title, h2')?.textContent.toLowerCase() || '';
-    const author = card.querySelector('.author-name, .author, .card-author')?.textContent.toLowerCase() || '';
-    const category = card.querySelector('.category-badge, .category, .card-category')?.textContent.toLowerCase() || '';
-    const content = card.querySelector('.card-excerpt, p')?.textContent.toLowerCase() || '';
+    const title = card.querySelector('.card-title')?.textContent.toLowerCase() || '';
+    const author = card.querySelector('.author-name')?.textContent.toLowerCase() || '';
+    const category = card.querySelector('.category-badge')?.textContent.toLowerCase() || '';
+    const content = card.querySelector('.card-excerpt')?.textContent.toLowerCase() || '';
 
     if (title.includes(query) || author.includes(query) || category.includes(query) || content.includes(query)) {
       card.style.display = 'block';

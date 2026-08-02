@@ -491,3 +491,43 @@ input:focus, select:focus, textarea:focus {
 .search-box:hover .search-icon {
   transform: scale(1.15);
 }
+/* Header & Navbar Flex Alignment */
+header, nav, .navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 1.5rem;
+  gap: 1rem;
+  flex-wrap: wrap; /* Prevents overlap on small screens */
+}
+
+/* Nav links wrapper spacing */
+.nav-links, nav ul, .nav-menu {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem; /* Space between Home button and + Create Post */
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+/* Mobile Responsiveness for Header */
+@media (max-width: 600px) {
+  header, nav, .navbar {
+    padding: 0.8rem 1rem;
+    gap: 0.75rem;
+  }
+
+  .logo, .navbar-brand, h1 {
+    font-size: 1.3rem; /* Slightly smaller logo text on mobile */
+  }
+
+  .nav-links, nav ul, .nav-menu {
+    gap: 0.8rem;
+  }
+
+  .btn-create, .nav-links a {
+    padding: 0.5rem 0.9rem;
+    font-size: 0.85rem; /* Compact button padding for small screens */
+  }
+}
