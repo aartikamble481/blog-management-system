@@ -531,3 +531,36 @@ header, nav, .navbar {
     font-size: 0.85rem; /* Compact button padding for small screens */
   }
 }
+/* --- DAY 13 MOBILE NAVBAR OVERRIDE FIX --- */
+@media screen and (max-width: 600px) {
+  header, nav, .navbar {
+    display: flex !important;
+    flex-direction: column !important; /* Stacks logo on top, buttons below */
+    align-items: center !important;
+    justify-content: center !important;
+    height: auto !important; /* Removes fixed height constraints */
+    padding: 0.8rem 0.5rem !important;
+    gap: 0.8rem !important;
+  }
+
+  .logo, .navbar-brand, header h1, header h2 {
+    font-size: 1.2rem !important;
+    text-align: center !important;
+    margin: 0 !important;
+  }
+
+  .nav-links, nav ul, .nav-menu {
+    display: flex !important;
+    flex-direction: row !important;
+    justify-content: center !important;
+    align-items: center !important;
+    gap: 0.8rem !important;
+    width: 100% !important;
+  }
+
+  .nav-links a, nav a, .btn-create {
+    font-size: 0.85rem !important;
+    padding: 0.4rem 0.8rem !important;
+    white-space: nowrap !important; /* Prevents text breaking onto two lines */
+  }
+}
