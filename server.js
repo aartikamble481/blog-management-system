@@ -8,8 +8,8 @@ const PORT = 3000;
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 
-// Serve static files from the public folder
-app.use(express.static(path.join(__dirname, 'public')));
+// Serve static files from the root directory
+app.use(express.static(__dirname));
 
 // In-memory array pre-loaded with sample blog posts
 let blogsArray = [
@@ -39,13 +39,13 @@ let blogsArray = [
   }
 ];
 
-// Page Routes
+// Page Routes (Serving directly from root folder)
 app.get('/', (req, res) => {
-  res.sendFile(path.join(__dirname, 'public', 'index.html'));
+  res.sendFile(path.join(__dirname, 'index.html'));
 });
 
 app.get('/addblog', (req, res) => {
-  res.sendFile(path.join(__dirname, 'public', 'addblog.html'));
+  res.sendFile(path.join(__dirname, 'addblog.html'));
 });
 
 // GET API: Fetch all blogs from the array
