@@ -13,13 +13,14 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 });
 
-// 1. Fetch and Display All Blogs (with Root Static Fallback for GitHub Pages)
+// 1. Fetch and Display All Blogs (with Cache Bypassing for Instant Server Updates)
 async function fetchBlogs() {
   const postsContainer = document.getElementById('posts-container');
   let blogs = [];
 
   try {
-    const response = await fetch('/api/blogs');
+    // Adding cache: 'no-store' ensures the browser always gets the latest posts from the server
+    const response = await fetch('/api/blogs', { cache: 'no-store' });
     if (response.ok) {
       blogs = await response.json();
     } else {
@@ -28,7 +29,7 @@ async function fetchBlogs() {
   } catch (error) {
     // Fallback directly to root ./blogs.json for GitHub Pages static hosting
     try {
-      const staticResponse = await fetch('./blogs.json');
+      const staticResponse = await fetch('./blogs.json', { cache: 'no-store' });
       blogs = await staticResponse.json();
     } catch (staticError) {
       postsContainer.innerHTML = '<p class="error">Failed to load blog posts.</p>';
@@ -122,11 +123,11 @@ async function handleFormSubmit(event) {
 async function editBlog(id) {
   try {
     let blogs = [];
-    const response = await fetch('/api/blogs').catch(() => null);
+    const response = await fetch('/api/blogs', { cache: 'no-store' }).catch(() => null);
     if (response && response.ok) {
       blogs = await response.json();
     } else {
-      const staticRes = await fetch('./blogs.json');
+      const staticRes = await fetch('./blogs.json', { cache: 'no-store' });
       blogs = await staticRes.json();
     }
 
